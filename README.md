@@ -129,6 +129,7 @@ In every example, replace `api_...` with your token, and `electronica.identik.me
 |---|---|---|
 | [Claude Code](#claude-code) | Sí / Yes | `claude mcp add`, `.mcp.json` |
 | [Cursor](#cursor) | Sí / Yes | `~/.cursor/mcp.json` |
+| [Cline](#cline) | Sí / Yes | `cline_mcp_settings.json` |
 | [VS Code / Copilot](#vs-code-github-copilot-agent-mode) | Sí / Yes | `.vscode/mcp.json` |
 | [Codex CLI](#codex-cli) | Sí / Yes | `~/.codex/config.toml` |
 | [OpenAI Agents SDK](#openai-agents-sdk-python) | Sí / Yes | código / code |
@@ -183,6 +184,36 @@ claude mcp add identik --transport http https://electronica.identik.me/api/mcp \
 Cursor infiere que el servidor es remoto por la presencia de `url`: no lleva `type`. Si recibís un `401`, hay builds en los que `${env:...}` no se resuelve dentro de `headers`; en ese caso poné el token literal en `~/.cursor/mcp.json` (el global, **no** el `.cursor/mcp.json` versionado).
 
 Cursor infers a remote server from the presence of `url`, so no `type` field is needed. If you get a `401`, some builds fail to resolve `${env:...}` inside `headers`; put the literal token in `~/.cursor/mcp.json` (the global one, **not** the committed `.cursor/mcp.json`).
+
+### Cline
+
+Cline guarda sus servidores en `cline_mcp_settings.json` (en VS Code: **MCP Servers → Configure → Configure MCP Servers**; en Cline CLI: `~/.cline/data/settings/cline_mcp_settings.json`). Es un archivo del usuario, no del proyecto, así que el token puede ir literal:
+
+Cline keeps its servers in `cline_mcp_settings.json` (in VS Code: **MCP Servers → Configure → Configure MCP Servers**; in Cline CLI: `~/.cline/data/settings/cline_mcp_settings.json`). It is a per-user file, not a project file, so the token can go in literally:
+
+```json
+{
+  "mcpServers": {
+    "identik": {
+      "type": "streamableHttp",
+      "url": "https://electronica.identik.me/api/mcp",
+      "headers": {
+        "Authorization": "Bearer api_..."
+      }
+    }
+  }
+}
+```
+
+`"type": "streamableHttp"` es **obligatorio**: sin él, Cline usa SSE y el servidor responde `405`, así que las herramientas no cargan. Con Cline CLI también se puede agregar en una línea:
+
+`"type": "streamableHttp"` is **required**: without it Cline falls back to SSE, the server answers `405` and no tools load. With Cline CLI you can also add it in one line:
+
+```bash
+cline mcp install identik --transport streamableHttp \
+  --header "Authorization: Bearer api_..." \
+  https://electronica.identik.me/api/mcp --yes
+```
 
 ### VS Code (GitHub Copilot, agent mode)
 
