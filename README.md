@@ -1,6 +1,6 @@
 # Identik MCP — firma electrónica y firma digital argentina para agentes de IA
 
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-me.identik-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=me.identik)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-me.identik-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=me.identik) [![Identik Firma Digital MCP connector](https://glama.ai/mcp/connectors/me.identik/firma/badges/score.svg)](https://glama.ai/mcp/connectors/me.identik/firma) [![Identik Firma Electrónica MCP connector](https://glama.ai/mcp/connectors/me.identik/electronica/badges/score.svg)](https://glama.ai/mcp/connectors/me.identik/electronica)
 
 **ES** · Servidores [MCP](https://modelcontextprotocol.io) remotos de **[Identik](https://identik.me)** para firmar documentos con validez legal en Argentina (Ley 25.506) desde un agente de IA: crear un documento a partir de una plantilla, enviarlo a firmar, seguir su estado, descargar el PDF firmado con su constancia y verificar firmas criptográficamente.
 
