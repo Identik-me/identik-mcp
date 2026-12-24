@@ -1,4 +1,6 @@
 # Identik MCP — firma electrónica y firma digital argentina para agentes de IA
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-identik-me-identik-mcp-c945d603/badge.svg)](https://www.tensorblock.co/mcp/servers/github-identik-me-identik-mcp-c945d603)
+
 
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-me.identik-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=me.identik) [![Identik Firma Digital MCP connector](https://glama.ai/mcp/connectors/me.identik/firma/badges/score.svg)](https://glama.ai/mcp/connectors/me.identik/firma) [![Identik Firma Electrónica MCP connector](https://glama.ai/mcp/connectors/me.identik/electronica/badges/score.svg)](https://glama.ai/mcp/connectors/me.identik/electronica)
 
